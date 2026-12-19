@@ -20,8 +20,59 @@ Visitors get public items at once, leave an email for gated ones, or sign in wit
 
 ---
 
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="Gatehouse hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="Gatehouse demo: library, resource page, admin overview, resources, people and downloads" width="88%"></a>
+  <br><sub>Screen recording (21 s). Click for the full-quality MP4. Browses the public library and a resource page, then signs in to the admin to show resources, people and downloads.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="Gatehouse animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-library.png"><img src="docs/assets/01-library.png" alt="Public library"></a><br><b>Public library</b><br><sub>Guides, templates and tools, free, for an email, or for members.</sub></td><td width="50%"><a href="docs/assets/02-resource.png"><img src="docs/assets/02-resource.png" alt="Resource page"></a><br><b>Resource page</b><br><sub>Visitors trade an email address for a private, expiring download link.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-kit.png"><img src="docs/assets/03-kit.png" alt="Kits"></a><br><b>Kits</b><br><sub>Bundle several resources behind one email and one link.</sub></td><td width="50%"><a href="docs/assets/04-admin-overview.png"><img src="docs/assets/04-admin-overview.png" alt="Admin overview"></a><br><b>Admin overview</b><br><sub>People, members, requests and downloads with daily activity.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-admin-resources.png"><img src="docs/assets/05-admin-resources.png" alt="Resources"></a><br><b>Resources</b><br><sub>Files and links with who can get them, and how often they do.</sub></td><td width="50%"><a href="docs/assets/06-admin-people.png"><img src="docs/assets/06-admin-people.png" alt="People"></a><br><b>People</b><br><sub>Every lead and member, with consent, tier and last activity.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-admin-downloads.png"><img src="docs/assets/07-admin-downloads.png" alt="Downloads"></a><br><b>Downloads</b><br><sub>A log of every file handed out and how it was delivered.</sub></td><td width="50%"><a href="docs/assets/08-admin-posts.png"><img src="docs/assets/08-admin-posts.png" alt="Member posts"></a><br><b>Member posts</b><br><sub>Updates shown only to signed-in members or VIPs.</sub></td></tr>
+</table>
+
+### How it works
+
+A visitor asks for a resource with their email, Gatehouse records the lead and emails a private, expiring link; repeat visitors can become members and unlock more.
+
+```mermaid
+flowchart LR
+  A[Visitor opens the library] --> B{Resource access}
+  B -- public --> C[Instant download]
+  B -- email --> D[Enter email]
+  D --> E[(People + consent)]
+  E --> F[Emailed link<br/>expires + max downloads]
+  F --> G[Download]
+  B -- member / VIP --> H[Passwordless sign-in link]
+  H --> I[Member portal<br/>library + posts]
+  G --> J[Download events]
+  C --> J
+  J --> K[Admin analytics]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No SMTP server is configured in the recording, so no emails were sent and the file downloads are placeholders; the activity numbers come from seeded rows.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why Gatehouse](#why-gatehouse)
 - [What you get](#what-you-get)
 - [How it fits together](#how-it-fits-together)
